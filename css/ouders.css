@@ -139,7 +139,7 @@ body.kolom .ou-kop { padding-top: 20px; }
   background: #3A2410; color: #FFF7E6; border-radius: 16px; padding: 13px 16px; text-align: center; font-size: 16px;
   box-shadow: 0 6px 18px rgba(0,0,0,.35); opacity: 0; transform: translateY(12px); transition: opacity .2s, transform .2s; }
 .ou-toast.zicht { opacity: 1; transform: none; }
-.ou-blad { position: absolute; inset: 0; z-index: 3; display: flex; align-items: flex-end; background: rgba(14, 30, 18, .62); }
+.ou-blad { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 3; display: flex; align-items: flex-end; background: rgba(14, 30, 18, .62); }
 .ou-blad[hidden] { display: none; }
 .ou-blad > div { width: 100%; max-height: 88%; overflow-y: auto; background: linear-gradient(180deg, #FFF7E6, #FFEFC9); border-top: 3.5px solid #52341F;
   border-radius: 26px 26px 0 0; padding: 20px 18px calc(env(safe-area-inset-bottom, 0px) + 22px); }
@@ -193,7 +193,7 @@ body.kolom .ou-blad > div { border-radius: 26px 26px 30px 30px; }
 @keyframes st-puls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); box-shadow: 0 4px 0 #12261a, inset 0 -6px 0 #F0B400, inset 0 3px 0 #FFE680, 0 0 0 9px rgba(255, 204, 51, .28); } }
 .st-op { flex: 0 0 auto; position: relative; width: 108px; height: 108px; border-radius: 50%; padding: 0; background: #FFF7E6; border: 4px solid #52341F; box-shadow: 0 5px 0 #12261a; }
 .st-op i { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: #E0362A; border: 3.5px solid #52341F; box-shadow: inset 0 -6px 0 #B02419, inset 0 4px 0 #F2685C; transition: border-radius .15s, width .15s, height .15s, margin .15s; }
-.st-op::before { content: ""; position: absolute; inset: -11px; border-radius: 50%; border: 7px solid transparent; transition: border-color .12s; }
+.st-op::before { content: ""; position: absolute; top: -11px; right: -11px; bottom: -11px; left: -11px; border-radius: 50%; border: 7px solid transparent; transition: border-color .12s; }
 .st-op.meten::before { border-color: #FFCC33; }
 .st-op.spreek::before { border-color: #5FD04A; animation: st-ring 0.9s ease-in-out infinite; }
 .st-op.meten i, .st-op.spreek i { width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 9px; }
@@ -225,3 +225,32 @@ body.kolom .ou-blad > div { border-radius: 26px 26px 30px 30px; }
 .ou-meld-rij .ou-knop { flex: 0 0 auto; width: auto; min-width: 0; margin: 0; padding-left: 16px; padding-right: 16px; }
 .ou-meld-rij .ou-veld { flex: 1 1 0; }
 .ou-versie { margin: 18px 0 0; font-size: 12px; color: #9A7B5C; text-align: center; }
+
+/* Safari tot en met 14.0 kent geen gap in flexbox (js/slot.js zet dan html.geen-gap): dezelfde ruimte met marges */
+.geen-gap .ou-kop > * + * { margin-left: 12px; }
+.geen-gap .ou-knop > * + * { margin-left: 8px; }
+.geen-gap .ou-rij > * + * { margin-left: 10px; }
+.geen-gap .ou-instel > * + * { margin-left: 12px; }
+.geen-gap .ou-keuze > * + * { margin-left: 3px; }
+.geen-gap .ou-woorden > * { margin: 0 9px 9px 0; }
+.geen-gap .ou-fiches > * { margin: 0 8px 8px 0; }
+.geen-gap .ou-paar > * + * { margin-left: 6px; }
+.geen-gap .ou-vast > * + * { margin-left: 12px; }
+.geen-gap .ou-vast .ou-fiches > * + * { margin-left: 6px; }
+.geen-gap .ou-tip > * + * { margin-left: 12px; }
+.geen-gap .ou-groep > * + * { margin-left: 12px; }
+.geen-gap .ou-mini > * + * { margin-left: 10px; }
+.geen-gap .ou-vink > * + * { margin-left: 12px; }
+.geen-gap .st-top > * + * { margin-left: 10px; }
+.geen-gap .st-vb > * + * { margin-left: 8px; }
+.geen-gap .st-knoppen > * + * { margin-left: 6px; }
+.geen-gap .ou .st-zij > * + * { margin-top: 5px; }
+.geen-gap .st-onder > * + * { margin-left: 4px; }
+.geen-gap .st-wie > * + * { margin-left: 10px; }
+.geen-gap .ou-schuif-rij > * + * { margin-left: 8px; }
+.geen-gap .ou-meld-rij > * + * { margin-left: 8px; }
+
+/* iPad en computer: de kaarten in een leesbare kolom in het midden */
+@media (min-width: 860px) {
+  .ou-kop, .ou-rol { padding-left: calc(50% - 390px); padding-right: calc(50% - 390px); }
+}

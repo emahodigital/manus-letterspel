@@ -1,7 +1,7 @@
 /* Manú's Letterspel · het slot: het scherm dat om de gezinscode vraagt (js/slot.js).
    Rustig: het bos, een crème paneel met de dikke bruine rand van het spel, een gouden hangslot en één veld. */
 #slot {
-  position: fixed; z-index: 20; inset: 0; overflow: hidden;
+  position: fixed; z-index: 20; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden;
   display: flex; flex-direction: column; align-items: center;
   background: #1d3a22; color: #3A2410; font: 400 16px/1.4 "Andika", system-ui, sans-serif;
   opacity: 1; transition: opacity .45s ease;
@@ -9,10 +9,10 @@
 #slot[hidden] { display: none; }
 #slot.weg { opacity: 0; pointer-events: none; }
 .slot-bos {
-  position: absolute; inset: 0;
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
   background: #1d3a22 url("../art/hd/wereld/bos-staand-780.jpg") center top / cover no-repeat;
 }
-.slot-bos::after { content: ""; position: absolute; inset: 0;
+.slot-bos::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
   background: radial-gradient(ellipse at 50% 36%, rgba(12, 34, 17, .06) 0%, rgba(12, 34, 17, .34) 62%, rgba(9, 26, 13, .66) 100%); }
 
 .slot-kolom { position: relative; width: min(340px, 88vw); margin-top: calc(env(safe-area-inset-top, 0px) + 19vh);
@@ -73,7 +73,7 @@
 #slot.weg .slot-kolom { animation: slot-uit .45s ease both; }
 
 /* het wachtbeeld op een toestel dat de sleutel al heeft: zelfde kleur als het laadscherm van het spel */
-#slot-wacht { position: fixed; z-index: 19; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+#slot-wacht { position: fixed; z-index: 19; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: #1d3a22; opacity: 1; transition: opacity .3s ease; animation: slot-in .25s ease both; }
 #slot-wacht.weg { opacity: 0; pointer-events: none; }
 #slot-wacht .slot-hang { position: static; margin: 0 0 22px; width: 84px; height: 91px; animation: slot-wieg 1s ease-in-out infinite; }
@@ -108,4 +108,14 @@
   .slot-tekst { margin-top: 10px; }
   .slot-melding { margin-top: 4px; }
   .slot-nunu { display: none; }
+}
+
+/* Safari tot en met 14.0 kent geen gap in flexbox (js/slot.js zet dan html.geen-gap): dezelfde ruimte met marges */
+.geen-gap .slot-knop .slot-bolletjes > * + * { margin-left: 7px; }
+.geen-gap #slot-wacht .slot-bolletjes > * + * { margin-left: 9px; }
+@media (orientation: landscape) and (max-height: 500px) { .geen-gap #slot input.slot-veld { margin-right: 10px; } }
+/* iPad en computer liggend: het brede bos */
+@media (min-width: 560px) and (min-height: 560px) and (orientation: landscape) {
+  .slot-bos { background-image: url("../art/hd/wereld/bos-liggend.jpg"); background-position: center; }
+  .slot-kolom { margin-top: calc(env(safe-area-inset-top, 0px) + 13vh); }
 }

@@ -40,6 +40,34 @@
    Voor bouwers: op een lokale testserver (localhost) met ?test=1 gaat het spel open zonder pakket, dus zonder stemmen en
    met een leeg LS.Gezin (LS.Slot.proef = true). Met ?gezin=proef erbij krijgt LS.Gezin zeven verzonnen vrienden.
    Op de echte site bestaat die weg niet. Wil je lokaal met de echte inhoud testen, open dan met #code=<gezinscode>. */
+/* Oude Safari (iOS 12, bijvoorbeeld de eerste iPad Air met 12.5.8; toegevoegd op 30 december 2026).
+   Die kent geen pointer events en geen `gap` in flexbox. Dit staat hier omdat dit het eerste script is dat draait.
+     LS.oud        true op zo'n toestel: het spel gebruikt dan minder geheugen (js/kern.js, js/teken.js, js/geluid.js)
+     html.geen-gap css/ouders.css en css/slot.css maken de tussenruimte dan met marges
+   Aanraken: elke touch wordt een nagemaakte pointerdown, pointermove, pointerup of pointercancel op hetzelfde element. */
+(function () {
+  'use strict';
+  var LS = window.LS = window.LS || {}, D = document;
+  LS.oud = !window.PointerEvent;
+  if (!window.globalThis) window.globalThis = window;
+  if (LS.oud && 'ontouchstart' in window) {
+    var stuur = function (soort, t, bron) {
+      var e; try { e = new CustomEvent(soort, { bubbles: true, cancelable: true }); } catch (x) { return; }
+      e.pointerId = t.identifier + 1; e.pointerType = 'touch'; e.clientX = t.clientX; e.clientY = t.clientY; e.isPrimary = true; e.button = 0; e.buttons = soort === 'pointerup' ? 0 : 1; e.nagemaakt = true;
+      (t.target || D).dispatchEvent(e);
+      if (e.defaultPrevented && bron.cancelable && t.target && t.target.id === 'doek') bron.preventDefault();
+    };
+    [['touchstart', 'pointerdown'], ['touchmove', 'pointermove'], ['touchend', 'pointerup'], ['touchcancel', 'pointercancel']].forEach(function (p) {
+      window.addEventListener(p[0], function (b) { for (var i = 0; i < b.changedTouches.length; i++) stuur(p[1], b.changedTouches[i], b); }, { capture: true, passive: false });
+    });
+  }
+  function meetGap() {
+    var a = D.createElement('div'), i; a.style.cssText = 'display:flex;flex-direction:column;gap:9px;position:absolute;visibility:hidden';
+    for (i = 0; i < 2; i++) a.appendChild(D.createElement('i'));
+    D.body.appendChild(a); if (a.scrollHeight < 9) D.documentElement.classList.add('geen-gap'); D.body.removeChild(a);
+  }
+  if (D.body) meetGap(); else D.addEventListener('DOMContentLoaded', meetGap);
+})();
 (function () {
   'use strict';
   // fouten van vóór het spel geladen is: js/logboek.js neemt ze over zodra het er is
@@ -231,6 +259,16 @@
     if (op !== ruim) throw new Error('inflate');
     return uit;
   }
+  // voor js/wolk.js op een oude Safari: gzip is dezelfde inflate met een andere kop (10 bytes, soms met naam erbij) en de maat achteraan
+  Slot.gunzip = function (u8) {
+    var p = 10, f = u8[3], n = u8.length;
+    if (u8[0] !== 31 || u8[1] !== 139) throw new Error('geen gzip');
+    if (f & 4) p += 2 + (u8[p] | (u8[p + 1] << 8));
+    if (f & 8) { while (u8[p++]); }
+    if (f & 16) { while (u8[p++]); }
+    if (f & 2) p += 2;
+    return blaasOp(u8.subarray(p - 2), (u8[n - 4] | (u8[n - 3] << 8) | (u8[n - 2] << 16) | (u8[n - 1] << 24)) >>> 0);
+  };
   function pakUit(u8, ruim) {
     var klaar = null;
     try {

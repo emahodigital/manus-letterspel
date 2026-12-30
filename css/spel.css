@@ -14,18 +14,18 @@
 html, body {
   margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
   overscroll-behavior: none; touch-action: none; background: #17301c;
-  position: fixed; inset: 0;
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0;
 }
 body { height: 100vh; height: 100dvh; }
 
 /* Sfeervolle achtergrond rond de telefoonkolom (alleen zichtbaar op brede schermen) */
 #achter {
-  display: none; position: fixed; inset: -40px; z-index: 0;
+  display: none; position: fixed; top: -40px; right: -40px; bottom: -40px; left: -40px; z-index: 0;
   background: #17301c url("../art/wereld/bg_forest.jpg") center / cover no-repeat;
   filter: blur(22px) saturate(1.1) brightness(.62);
   transform: scale(1.08);
 }
-#achter::after { content: ""; position: absolute; inset: 0;
+#achter::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
   background: radial-gradient(ellipse at 50% 45%, rgba(10,30,14,0) 30%, rgba(8,24,12,.62) 100%); }
 
 #kader { position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; }
@@ -36,6 +36,14 @@ body.kolom #kader {
   border-radius: 34px; overflow: hidden;
   box-shadow: 0 0 0 6px #3a2410, 0 0 0 9px #6b4630, 0 26px 60px rgba(0,0,0,.55);
 }
+
+/* Volledig scherm (js/volscherm.js): alleen in de browser, op het startscherm */
+#volscherm { position: fixed; z-index: 4; left: calc(env(safe-area-inset-left, 0px) + 16px); top: calc(env(safe-area-inset-top, 0px) + 14px);
+  width: 60px; height: 60px; padding: 0; border-radius: 50%; background: #FFF7E6; border: 3.5px solid #52341F;
+  box-shadow: 0 4px 0 #3A2410, inset 0 -4px 0 #FFE9B8; -webkit-appearance: none; appearance: none; touch-action: manipulation; }
+#volscherm[hidden] { display: none; }
+#volscherm:active { transform: translateY(3px); box-shadow: 0 1px 0 #3A2410, inset 0 -4px 0 #FFE9B8; }
+#volscherm svg { width: 30px; height: 30px; display: block; margin: auto; }
 
 /* Meet de veilige zones van iOS zonder layout in de spellus */
 #veilig { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none;
