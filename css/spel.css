@@ -13,7 +13,7 @@
 
 html, body {
   margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
-  overscroll-behavior: none; touch-action: none; background: #17301c;
+  overscroll-behavior: none; touch-action: none; background: #1c1233;
   position: fixed; top: 0; right: 0; bottom: 0; left: 0;
 }
 body { height: 100vh; height: 100dvh; }
@@ -21,7 +21,7 @@ body { height: 100vh; height: 100dvh; }
 /* Sfeervolle achtergrond rond de telefoonkolom (alleen zichtbaar op brede schermen) */
 #achter {
   display: none; position: fixed; top: -40px; right: -40px; bottom: -40px; left: -40px; z-index: 0;
-  background: #17301c url("../art/wereld/bg_forest.jpg") center / cover no-repeat;
+  background: #1c1233;
   filter: blur(22px) saturate(1.1) brightness(.62);
   transform: scale(1.08);
 }
